@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Коя да е? — Прием 2027 | ПГТ – Велико Търново</title>
+  <style>
+    :root {
+      --bg-1: #f2fbf4;
+      --bg-2: #fffbeb;
+      --card: #ffffff;
+      --ink: #0f2918;
+      --muted: #4b6353;
+      --green-dark: #0b4a1e;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --gold: #eab308;
+      --gold-dark: #b45309;
+      --border: #cde7d5;
+      --shadow: 0 12px 30px rgba(11, 74, 30, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, #dcfce7 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, #fef3c7 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .sound-btn {
+      border: 2px solid var(--green-dark);
+      background: #fff;
+      color: var(--green-dark);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(11, 74, 30, 0.1);
+    }
+
+    header {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(11, 74, 30, 0.18);
+      text-decoration: none;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .logo-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      color: var(--green-dark);
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      color: var(--green-dark);
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .progress-box {
+      margin: 22px auto 0;
+      max-width: 560px;
+      background: var(--green-light);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 16px;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .star { opacity: 0.25; transition: transform 0.25s, opacity 0.25s; }
+    .star.active { opacity: 1; transform: scale(1.15); }
+
+    .progress-text {
+      font-weight: 700;
+      color: var(--green-dark);
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .card.opened { border-color: var(--green); background: #f8fff9; }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #1f1600;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      color: var(--green-dark);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--border);
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    .card.opened .answer { display: block; }
+    .card.opened .hint { display: none; }
+
+    .wheel-section {
+      margin-top: 34px;
+      background: #fff;
+      border: 3px solid var(--gold);
+      border-radius: 28px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .wheel-section h2 {
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 1.8rem;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 22px auto;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 32px solid var(--gold-dark);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+
+    canvas#wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid var(--green-dark);
+      box-shadow: 0 12px 26px rgba(11, 74, 30, 0.22);
+    }
+
+    .spin-btn {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(22, 163, 74, 0.28);
+    }
+
+    .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .result-box {
+      margin-top: 18px;
+      min-height: 56px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      background: var(--green-dark);
+      color: #fff;
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    footer p {
+      margin: 0 0 16px;
+      font-size: 1.12rem;
+      line-height: 1.55;
+    }
+
+    .cta-link {
+      display: inline-block;
+      background: var(--gold);
+      color: #142217;
+      text-decoration: none;
+      font-weight: 900;
+      padding: 13px 26px;
+      border-radius: 999px;
+      transition: transform 0.2s;
+    }
+
+    .cta-link:hover { transform: scale(1.04); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <button class="sound-btn" id="soundToggle" type="button">🔊 Звук: ВКЛ</button>
+    </div>
+
+    <header>
+      <a class="logo-link" href="https://vtpgt.com/" target="_blank" rel="noopener noreferrer" title="ПГТ – Велико Търново">
+        <img src="logo-grean.jpg" alt="Лого на ПГТ – Велико Търново" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="logo-fallback" style="display:none;">ПГТ</span>
+      </a>
+      <h1>Коя да е?</h1>
+      <p class="subtitle">
+        Тази игра ще ти помогне да избереш коя професия да е твоята. Ще ти покажем 6 характеристики за всяка от професиите. 6 като за отличен. Накрая пробваш и късмета си;) Усмихни се и играй!
+      </p>
+
+      <div class="progress-box">
+        <div class="stars" id="stars">
+          <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+          <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+        </div>
+        <div class="progress-text" id="progressText">Открити характеристики: 0 / 6</div>
+      </div>
+    </header>
+
+    <main class="grid" id="cardsGrid"></main>
+
+    <section class="wheel-section">
+      <h2>Колелото на късмета</h2>
+      <p class="subtitle">Завърти колелото и виж късмета си — на коя от двете професии ще спре?</p>
+      <div class="wheel-stage">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="300" height="300"></canvas>
+      </div>
+      <button class="spin-btn" id="spinBtn" type="button">🎡 Завърти колелото</button>
+      <div class="result-box" id="wheelResult"></div>
+    </section>
+
+    <footer>
+      <p>Пожелаваме ти и късметът, и успехът да са с теб през месец юни 2027 г. Ела, виж, избери!</p>
+      <a class="cta-link" href="https://vtpgt.com/" target="_blank" rel="noopener noreferrer">Ела, виж, избери! (vtpgt.com)</a>
+    </footer>
+  </div>
+
+  <script>
+    const cardsData = [
+      {
+        num: "1 / 6",
+        q: "Защо „Рекламна графика“?",
+        a: "Акцентът е върху специфични за специалността модули по рекламна композиция, фирмена идентичност, опаковки, плакати, външна реклама и визуални кампании (спрямо рамковите учебни планове на МОН — проверете актуалната редакция на учебния план преди финално одобрение)."
+      },
+      {
+        num: "2 / 6",
+        q: "Защо „Дизайн на дигитални и печатни медии“?",
+        a: "Фокусът е върху предпечатна подготовка, работа с многостранични печатни издания, уеб/дигитални формати, мултимедийни публикации и адаптация на съдържание за различни екрани и носители."
+      },
+      {
+        num: "3 / 6",
+        q: "Кое е общото в двете професии?",
+        a: "Общообразователната подготовка, основите на рисуването и композицията, цветознанието, типографията, работата с графичен софтуер, авторското право и визуалната култура."
+      },
+      {
+        num: "4 / 6",
+        q: "Къде ще работя, ако съм с професия „Рекламна графика“?",
+        a: "В рекламни агенции, дизайн студиа, отдели за маркетинг и брандинг, при изработка на логотипи, витрини, опаковки, промо материали и като младши графичен дизайнер на свободна практика."
+      },
+      {
+        num: "5 / 6",
+        q: "Къде ще работя, ако съм с професия „Дизайн на дигитални и печатни медии“?",
+        a: "В издателства, печатници, дигитални медии, уеб и продуктови екипи — като специалист по предпечат, оформление на списания/книги, UI/дигитални банери и социални формати."
+      },
+      {
+        num: "6 / 6",
+        q: "Къде ще продължа образованието си, завършвайки средно образование?",
+        a: "В университети и академии в направленията изобразително изкуство, графичен дизайн, дигитални медии, реклама, фотография, мултимедия или комуникации — в България и в чужбина."
+      }
+    ];
+
+    let soundOn = true;
+    let audioCtx = null;
+    function playTone(freq = 520, duration = 0.12, type = "sine") {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    const soundToggle = document.getElementById("soundToggle");
+    soundToggle.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? "🔊 Звук: ВКЛ" : "🔇 Звук: ИЗКЛ";
+      if (soundOn) playTone(660, 0.12);
+    });
+
+    const grid = document.getElementById("cardsGrid");
+    const openedSet = new Set();
+    const stars = Array.from(document.querySelectorAll(".star"));
+    const progressText = document.getElementById("progressText");
+
+    cardsData.forEach((item, idx) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <span class="badge">Въпрос ${item.num}</span>
+        <h2>${item.q}</h2>
+        <p class="hint">Натисни, за да отвориш отговора ✨</p>
+        <div class="answer">${item.a}</div>
+      `;
+      card.addEventListener("click", () => {
+        card.classList.toggle("opened");
+        openedSet.add(idx);
+        playTone(480 + idx * 55, 0.14, "triangle");
+        stars.forEach((s, i) => s.classList.toggle("active", openedSet.has(i)));
+        const count = openedSet.size;
+        progressText.textContent = count === 6
+          ? "Открити характеристики: 6 / 6 — Отличен 6! 🎉"
+          : `Открити характеристики: ${count} / 6`;
+      });
+      grid.appendChild(card);
+    });
+
+    const canvas = document.getElementById("wheel");
+    const ctx = canvas.getContext("2d");
+    const slices = [
+      { label: "Рекламна графика", color: "#0b4a1e", text: "#ffffff" },
+      { label: "Дизайн на дигитални\nи печатни медии", color: "#eab308", text: "#142217" },
+      { label: "Рекламна графика", color: "#16a34a", text: "#ffffff" },
+      { label: "Дизайн на дигитални\nи печатни медии", color: "#fef08a", text: "#142217" }
+    ];
+
+    let angle = 0;
+    let spinning = false;
+
+    function drawWheel() {
+      const r = canvas.width / 2;
+      const step = (Math.PI * 2) / slices.length;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      slices.forEach((s, i) => {
+        const start = angle + i * step;
+        ctx.beginPath();
+        ctx.moveTo(r, r);
+        ctx.arc(r, r, r - 4, start, start + step);
+        ctx.closePath();
+        ctx.fillStyle = s.color;
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(r, r);
+        ctx.rotate(start + step / 2);
+        ctx.fillStyle = s.text;
+        ctx.font = "bold 13px system-ui, sans-serif";
+        ctx.textAlign = "right";
+        s.label.split("\n").forEach((line, li) => {
+          ctx.fillText(line, r - 18, li * 16 - (s.label.includes("\n") ? 4 : -4));
+        });
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(r, r, 24, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#0b4a1e";
+      ctx.stroke();
+    }
+
+    drawWheel();
+
+    const spinBtn = document.getElementById("spinBtn");
+    const wheelResult = document.getElementById("wheelResult");
+
+    spinBtn.addEventListener("click", () => {
+      if (spinning) return;
+      spinning = true;
+      spinBtn.disabled = true;
+      wheelResult.textContent = "Колелото се върти...";
+
+      const extra = (Math.PI * 2) * (5 + Math.random() * 3);
+      const targetAngle = angle + extra;
+      const startAngle = angle;
+      const duration = 3400;
+      const startTime = performance.now();
+      let lastTick = 0;
+
+      function frame(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        angle = startAngle + (targetAngle - startAngle) * ease;
+        drawWheel();
+
+        const tick = Math.floor(angle / (Math.PI / 2));
+        if (tick !== lastTick) {
+          lastTick = tick;
+          playTone(760, 0.04, "square");
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          const step = (Math.PI * 2) / slices.length;
+          const pointerAngle = (Math.PI * 1.5 - (angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(pointerAngle / step) % slices.length;
+          const winner = slices[idx].label.replace("\n", " ");
+          wheelResult.textContent = `Късметът ти е: „${winner}“! 🎯`;
+          playTone(587, 0.14, "triangle");
+          setTimeout(() => playTone(784, 0.22, "triangle"), 130);
+          spinning = false;
+          spinBtn.disabled = false;
+        }
+      }
+
+      requestAnimationFrame(frame);
+    });
+  </script>
+</body>
+</html>
